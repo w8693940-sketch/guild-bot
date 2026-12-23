@@ -1,0 +1,25 @@
+{
+  "name": "hypixel-guild-bridge",
+  "version": "1.0.0",
+  "description": "Lightweight Hypixel guild and Discord bridge with player statistics commands",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test",
+    "register-commands": "node src/register-commands.js",
+    "logout-minecraft": "node src/logout-minecraft.js",
+    "import-minecraft-token": "node src/import-minecraft-token.js"
+  },
+  "dependencies": {
+    "@azure/msal-node": "^2.16.3",
+    "better-sqlite3": "^12.4.1",
+    "discord.js": "^14.22.1",
+    "dotenv": "^16.6.1",
+    "mineflayer": "^4.33.0"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
+  }
+}

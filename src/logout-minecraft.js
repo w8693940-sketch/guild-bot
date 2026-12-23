@@ -1,0 +1,7 @@
+require('dotenv').config()
+const fs = require('node:fs')
+const path = require('node:path')
+const config = require('./config')
+if (fs.existsSync(config.authCacheDir)) fs.rmSync(config.authCacheDir, { recursive: true, force: true })
+fs.mkdirSync(config.authCacheDir, { recursive: true })
+console.log(`Minecraft authentication cache cleared at ${path.resolve(config.authCacheDir)}. The next start will request device-code authentication.`)
