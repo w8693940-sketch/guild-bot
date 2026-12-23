@@ -101,11 +101,13 @@ function bedwarsLevel(exp) {
   if (exp < 0) return 0
   let level = Math.floor(exp / 487000) * 100
   let left = exp % 487000
-  for (const step of [500, 500, 1000]) {
+  for (const step of [500, 1000, 2000, 3500]) {
     if (left <= 0) break
-    const earned = Math.min(left, step); level += earned / step; left -= earned
+    if (left < step) return level
+    left -= step
+    level++
   }
-  return Math.floor(level + left / 2500)
+  return level + Math.floor(left / 5000)
 }
 function rankName(p) {
   if (p.rank && p.rank !== 'NORMAL') return p.rank

@@ -24,7 +24,7 @@ test('cooldowns are per player and command', () => {
 test('normalizes official raw statistics and formats compact responses', () => {
   const player = normalizePlayer({ uuid: 'abc', displayname: 'Ninja', packageRank: 'MVP_PLUS', networkExp: 100000, stats: { Bedwars: { Experience: 7000, wins_bedwars: 2, losses_bedwars: 1, final_kills_bedwars: 8, final_deaths_bedwars: 4, beds_broken_bedwars: 3 }, SkyWars: { wins: 9 }, Duels: { wins: 5 } } }, { uuid: 'abc', username: 'Ninja' })
   assert.equal(player.rank, 'MVP+')
-  assert.equal(formatGame(player, 'bedwars'), 'BedWars Ninja: ★5 | FKDR 2.00 | WLR 2.00')
+  assert.equal(formatGame(player, 'bedwars'), 'BedWars Ninja: ★4 | FKDR 2.00 | WLR 2.00')
 })
 test('detects guild chat and only explicit system status', () => {
   assert.deepEqual(parseGuildChat('Guild > Ninja: hello'), { username: 'Ninja', message: 'hello' })
