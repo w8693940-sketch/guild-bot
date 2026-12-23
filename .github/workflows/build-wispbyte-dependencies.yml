@@ -1,0 +1,33 @@
+name: build-wispbyte-dependencies
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: check out project
+        uses: actions/checkout@v4
+
+      - name: set up node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: install locked dependencies
+        run: npm ci --no-audit --no-fund --maxsockets=1
+
+      - name: package linux dependencies
+        run: tar -czf wispbyte-node_modules-linux-node22-x64.tar.gz node_modules
+
+      - name: upload dependency bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: wispbyte-node_modules-linux-node22-x64
+          path: wispbyte-node_modules-linux-node22-x64.tar.gz
+          retention-days: 7
